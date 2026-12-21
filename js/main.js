@@ -1,4 +1,4 @@
-/* Shared: translations, header/footer, tip sheets, language switcher */
+/* Shared: translations, login state in the header, language switcher */
 const LANGS=[['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['zh','中文'],['ru','Русский']];
 const T={
 nav_about:['About','Acerca de','À propos','حول','关于','О нас'],
@@ -9,6 +9,7 @@ nav_home:['Home','Inicio','Accueil','الرئيسية','首页','Главная'
 nav_green:['Green Jobs','Empleos verdes','Emplois verts','الوظائف الخضراء','绿色就业','Зелёные профессии'],
 nav_res:['Resource Library','Biblioteca de recursos','Bibliothèque de ressources','مكتبة الموارد','资源库','Библиотека ресурсов'],
 search_ph:['Search…','Buscar…','Rechercher…','بحث…','搜索…','Поиск…'],
+nav_sessions_short:['Sessions','Sesiones','Sessions','الجلسات','会议','Сессии'],
 nav_sessions:['Community of Support Sessions','Sesiones de la Comunidad de Apoyo','Sessions de la Communauté de soutien','جلسات مجتمع الدعم','支持社区会议','Сессии сообщества поддержки'],
 sessions_h:['Community of Support Sessions: free and virtual','Sesiones de la Comunidad de Apoyo: gratuitas y virtuales','Sessions de la Communauté de soutien : gratuites et virtuelles','جلسات مجتمع الدعم: مجانية وافتراضية','支持社区会议：免费线上','Сессии сообщества поддержки: бесплатно и онлайн'],
 signup_invite:['Sign up to be invited to these sessions','Regístrate para recibir invitación a estas sesiones','Inscrivez-vous pour être invité(e) à ces sessions','سجّل لتتلقى دعوة لهذه الجلسات','注册以获邀参加这些会议','Зарегистрируйтесь, чтобы получать приглашения на сессии'],
@@ -59,54 +60,28 @@ err_exists:['An account with this email already exists. Please log in.','Ya exis
 err_match:['Passwords do not match.','Las contraseñas no coinciden.','Les mots de passe ne correspondent pas.','كلمتا المرور غير متطابقتين.','两次输入的密码不一致。','Пароли не совпадают.'],
 err_short:['Password must be at least 8 characters.','La contraseña debe tener al menos 8 caracteres.','Le mot de passe doit comporter au moins 8 caractères.','يجب ألا تقل كلمة المرور عن 8 أحرف.','密码至少需要8个字符。','Пароль должен содержать не менее 8 символов.']
 };
-const TIPS=[
-['Academic Authors','Authors must actively choose to create the knowledge humankind needs to fuel growth that is sustainable and make change that is positive.','academic-authors'],
-['Academic Journal Editors','Journal editors guide and curate the academic record. To drive sustainability in the research agenda, journal editors can support policies that give authors the platform to focus on sustainability.','academic-journal-editors'],
-['Academic Publishers','The academic publishing community must create the systems through which research and education can drive global achievement of the SDGs.','academic-publishers'],
-['Connecting Researchers and Practitioners','Research alone will not make the SDGs reality. Each member of scholarly community must work to put research in the hands of practitioners.','connecting-researchers-and-practitioners'],
-['Academic Librarians','Libraries must ensure that the knowledge required to achieve the SDGs can be recognized, discovered and made available to those who will build upon it and put it into action.','academic-librarians'],
-['Graduate Researchers and Students','The new generations of researchers, beginning their careers in a time of change and action, must integrate sustainability into the agenda of future scholarship.','graduate-students-and-researchers'],
-['Equity','Top action tips for promoting equity in research and publishing: for collaborative use by researchers, publishers, editors, funders and higher education institutions.','equity-revised'],
-['Educators','Educators can inform students of sustainability challenges and solutions, and inspire and empower them to take action and find new and better solutions to our biggest challenges.','educators'],
-['SDG Rubric for Educators/Researchers','Guidance in the form of an applications guide for academic book authors and editors to help them reference SDGs in their work, addressing the 17 goals one-by-one.','using-the-sdg-rubric-1'],
-['Communicating Implications 1: Policymakers, Journalists and the Public','To drive real world change, the practical implications of SDG related research must be accessible to policymakers, journalists and the public.','communicating-implications-1-policymakers-journalists-and-the-public'],
-['Communicating Implications 2: Professionals and Practitioners','To drive real world change, the practical implications of SDG related research must be accessible to professionals and practitioners.','communicating-implications-2-professionals-and-practitioners'],
-['APC Waivers and Discounts','A \'waiver\' is a discounted or free Article Processing Charge (APC). Be aware that waivers do not always translate into offers for removing all Article Processing Charges for a particular author or submitted manuscript type.','apc-waivers-and-discounts'],
-['Co-creating Research with Practitioners','Co-creation involves collaboration between researchers and practitioners and aims to jointly generate knowledge by involving stakeholders from various sectors throughout the research process to ensure that real-world needs and challenges are addressed effectively.','co-creating-research-with-practitioners'],
-['Academic Societies','Academic societies can enhance how research can help solve urgent societal issues, connect researchers to policymakers and practitioners to improve the utilization of research results and inform the research agendas, and cultivate a culture of action for a sustainable society by researchers, educators, and other society members.','academic-societies']
-];
 const LINKS={
-form:'https://uspartnership-dot-yamm-track.appspot.com/2jEvY3Ykr1mDP_wL93ni1saGSWfkFDoPXAg7ouka2rViWIT9eoQHGM65sWd5pKTxa6JGSZib76usAy8l224sudpyqclBWPC-27k90_Sj2LNmMGpv0Qf8_Hqs23g78jyva8SfGqzfkeByFPW7bk3L1AmTXlU2xOn7PvZqqQV5LegJABYHpnU2n-07fVWr-xRfKtiJetFUeGDd_xmdVdvsrcNXmGy9NjeTzbKVBHpcpGkvp1CnByVO_AqLrtacU1yjUECpMIgEi2wg',
-li:'https://uspartnership-dot-yamm-track.appspot.com/2EZMZdRc56sPVNebAIzgzYIYPBsj85ChXRElM-j2-yCahIT9eoQHhFQ16AsDiGhrP6P-t3EbmtEztfO3E6B9toBi91--D3WpgkPN2G_6sYW0-K7SErq1cSYkC9j_fS_58u6OiSMbteaKfMlNglDBGOGfoNH2cxyS1FmTBYD4OQuXJNI7NoKg1HhLPFj163PtTh7Y'};
+form:'https://docs.google.com/forms/d/e/1FAIpQLScDPad-R1TOShnPQ_ZZmy93LTZQ9LVjOmXPFbAu6ZcMqnlPZg/viewform',
+li:'https://www.linkedin.com/groups/14936139/'};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let L=Math.max(0,LANGS.findIndex(l=>l[0]===(store.get('gcs_lang')||(navigator.language||'en').slice(0,2))));
 const t=k=>(T[k]||[k])[L]||T[k][0];
-const R=document.body.dataset.root||'',PG=document.body.dataset.page||'';
-const NAV=[['index.html','nav_home','home'],['community-sessions.html','nav_sessions','sessions'],['resources.html','nav_res','res'],['connect.html','connect_h','connect']];
+const R=document.body.dataset.root||'';
+/* The header and footer are written into every page by tools/build.js (logged-out, English).
+   Here we only fill in what depends on the visitor: login state and the chosen language. */
 function chrome(){
- const me=Auth.current(),adm=Auth.isAdmin();
- document.getElementById('hdr').innerHTML=`<a class="sr" href="#main">Skip to content</a>
- <header class="top"><div class="wrap bar">
- <a class="brand" href="${R}index.html" aria-label="Global Community of Support"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#86efac" stroke="#14532d" stroke-width="2"/><ellipse cx="20" cy="20" rx="8" ry="18" fill="none" stroke="#14532d" stroke-width="1.6"/><path d="M2 20h36M5 11h30M5 29h30" stroke="#14532d" stroke-width="1.6" fill="none"/></svg><span>Global Community<br>of Support</span></a>
- <button class="burger" aria-label="Menu" aria-expanded="false" id="bg">☰</button>
- <div class="right"><select class="lang" id="lg" aria-label="Language">${LANGS.map((l,i)=>`<option value="${i}"${i===L?' selected':''}>${l[1]}</option>`).join('')}</select>
- ${me?`<span class="who"><span data-t="hello"></span>, ${me.name.replace(/</g,'&lt;')}${adm?' <span class="tag">Admin</span>':''}</span><button class="btn ghost" id="lo" data-t="logout"></button>`:
- `<a class="btn ghost" href="${R}login.html" data-t="login"></a><a class="btn solid" href="${R}register.html" data-t="register"></a>`}</div>
- <nav class="main" id="nv" aria-label="Main">${NAV.map(n=>`<a href="${R}${n[0]}" data-t="${n[1]}"${n[2]===PG?' class="on" aria-current="page"':''}></a>`).join('')}</nav></div></header>`;
- document.getElementById('ftr').innerHTML=`<footer><div class="wrap"><strong>Global Community of Support</strong>
- <div class="fl">${NAV.map(n=>`<a href="${R}${n[0]}" data-t="${n[1]}"></a>`).join('')}</div>
- <p>Tip sheets courtesy of <a href="https://www.sdgcompactfellows.org/top-action-tips-2-1">SDG Compact Fellows</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Feedback on the tips: <a href="mailto:hesicompactfellows@gmail.com">hesicompactfellows@gmail.com</a></p></div></footer><button id="top" aria-label="Back to top">↑</button>`;
- document.getElementById('lg').onchange=e=>{L=+e.target.value;store.set('gcs_lang',LANGS[L][0]);apply()};
+ const me=Auth.current(),adm=Auth.isAdmin(),acct=document.getElementById('acct');
+ if(me&&acct)acct.innerHTML=`<span class="who"><span data-t="hello"></span>, ${me.name.replace(/</g,'&lt;')}${adm?' <span class="tag">Admin</span>':''}</span><button class="btn ghost" id="lo" data-t="logout"></button>`;
+ const lg=document.getElementById('lg');if(lg){lg.value=L;lg.onchange=e=>setLang(+e.target.value)}
  const lo=document.getElementById('lo');if(lo)lo.onclick=()=>{Auth.logout();location.href=R+'index.html'};
  const bg=document.getElementById('bg'),nv=document.getElementById('nv');
- bg.onclick=()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+ if(bg&&nv)bg.onclick=()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 }
+function setLang(i){L=i;store.set('gcs_lang',LANGS[L][0]);const lg=document.getElementById('lg');if(lg)lg.value=L;apply()}
 function apply(){
  document.documentElement.lang=LANGS[L][0];document.documentElement.dir=LANGS[L][0]==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  document.querySelectorAll('[data-ph]').forEach(n=>n.placeholder=t(n.dataset.ph));
- const g=document.getElementById('tipgrid');
- if(g)g.innerHTML=TIPS.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><a href="https://www.sdgcompactfellows.org/${x[2]}" target="_blank" rel="noopener">${t('view_pdf')}</a></article>`).join('');
  if(window.afterApply)afterApply();
 }
 document.addEventListener('DOMContentLoaded',()=>{chrome();apply()});
