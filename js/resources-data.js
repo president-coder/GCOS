@@ -1,6 +1,6 @@
 /* Resource Library data. Admins can download an updated copy from the Resource Library page and replace this file. */
 window.RESOURCES={
- "version": 1797875525779,
+ "version": 1797877001285,
  "sections": [
   {
    "slug": "community-sessions",
@@ -450,6 +450,12 @@ window.RESOURCES={
      "title": "Publications, Data & Tools",
      "desc": "From the International Renewable Energy Agency.",
      "url": "https://www.irena.org/"
+    },
+    {
+     "id": "nmxxlc4g56iz2",
+     "title": "Test",
+     "desc": "",
+     "url": ""
     }
    ]
   },
