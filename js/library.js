@@ -46,6 +46,8 @@ const LIVE=Auth.canPublish();
 function secOpts(){return D.sections.map((s,i)=>`<option value="${esc(s.slug)}">${i+1}. ${esc(s.title)}</option>`).join('')}
 function msg(t,err,html){const m=$('amsg');m.className='msg '+(err?'err':'ok');m.style.display='block';m.textContent=t;if(html)m.insertAdjacentHTML('beforeend',html)}
 const SAVED='Saved in this browser. To show it to everyone, click “Download updated resource file” and upload that file to GitHub in the js folder (replace resources-data.js).';
+const DOCURL='https://docs.google.com/document/d/1bOqjlT0UJ4CBlUu-99-dnyD5k2A-4sXlgtdhjORNJUQ/edit';
+const DOCMSG={ok:' The Google Doc was updated too.',manual:' The Google Doc describes this in its own words, so please make this change there by hand: ',failed:' The Google Doc could not be updated, so please make this change there by hand: '};
 const LIVEMSG='Visitors will see it in about 2 minutes.';
 const ERR={auth:'Your admin login has expired. Nothing was published. ',network:'Could not reach the server, so this may not have been published. Check your connection and try again.',
   busy:'The server is busy. Nothing was published. Please try again in a moment.',gone:'This resource or section no longer exists; someone may have removed it. Reload the page to see the current list.',
@@ -103,9 +105,12 @@ function admin(){
    if(sec(a))$('a_sec').value=a;if(sec(e))$('e_sec').value=e;fillItems(id)};
  const tab=t=>{$('fadd').hidden=t!=='add';$('fedit').hidden=t!=='edit';$('fsec').hidden=t!=='sec';box.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
  const busy=on=>box.querySelectorAll('form input,form textarea,form select,form button,[data-tab]').forEach(x=>x.disabled=on);
- async function send(action,data){busy(true);msg('Publishing…');const r=await Auth.library(action,data);busy(false);
+ let doc='',sending=false;
+ async function send(action,data){if(sending)return false;sending=true;busy(true);msg('Publishing…');const r=await Auth.library(action,data);busy(false);sending=false;
    if(!r.ok){fail(r);return false}
-   D.version=r.version;D.sections=r.sections;return true}
+   D.version=r.version;D.sections=r.sections;doc=r.doc||'';return true}
+ /* shows the result, and whether the Google Doc was updated as well */
+ const done=t=>{msg(t+(DOCMSG[doc]||''),false,doc==='manual'||doc==='failed'?`<a href="${DOCURL}" target="_blank" rel="noopener">open the document</a>`:'');doc=''};
  /* op: add | edit | delete. Resolves to true when saved. */
  async function change(op,slug,it){
    if(LIVE){if(!await send('library_save',{op,slug,item:it}))return false}
@@ -120,13 +125,13 @@ function admin(){
  $('fadd').onsubmit=async e=>{e.preventDefault();const slug=$('a_sec').value,it=read('a',addId);if(!check(it))return;
    if(!await change('add',slug,it))return;
    addId=newId();$('fadd').reset();fillSecs();$('a_sec').value=slug;
-   msg(`${LIVE?'Published':'Resource added'}: “${it.title}” in “${sec(slug).title}”. ${LIVE?LIVEMSG:SAVED}`)};
+   done(`${LIVE?'Published':'Resource added'}: “${it.title}” in “${sec(slug).title}”. ${LIVE?LIVEMSG:SAVED}`)};
  $('fedit').onsubmit=async e=>{e.preventDefault();const o=item();if(!o)return;const it=read('e',o.id);if(!check(it))return;
    if(!await change('edit',$('e_sec').value,it))return;
-   fillSecs(it.id);msg(`${LIVE?'Published your changes to':'Resource updated:'} “${it.title}”. ${LIVE?LIVEMSG:SAVED}`)};
+   fillSecs(it.id);done(`${LIVE?'Published your changes to':'Resource updated:'} “${it.title}”. ${LIVE?LIVEMSG:SAVED}`)};
  $('e_del').onclick=async()=>{const o=item();if(!o||!confirm(`Remove “${o.title}” from the Resource Library?`))return;
    if(!await change('delete',$('e_sec').value,{id:o.id}))return;
-   fillSecs();msg(`Removed “${o.title}”. ${LIVE?LIVEMSG:SAVED}`)};
+   fillSecs();done(`Removed “${o.title}”. ${LIVE?LIVEMSG:SAVED}`)};
  let secSlug='',secTitle=''; /* same address when the admin tries again after a lost connection */
  $('fsec').onsubmit=async e=>{e.preventDefault();const title=$('s_t').value.trim(),intro=$('s_d').value.trim();
    if(!title||!intro){msg('Please enter a title and an introduction.',true);return}
@@ -136,7 +141,7 @@ function admin(){
    if(LIVE){if(!await send('library_section',{section:s}))return}else{D.sections.push(Object.assign(s,{intro:[intro],items:[]}));save()}
    const n=D.sections.findIndex(x=>x.slug===s.slug)+1;renderLib();$('fsec').reset();fillSecs();secTitle='';
    tab('add');$('a_sec').value=s.slug;
-   msg(`${LIVE?'Published':'Added'} section ${n}: “${title}”. ${LIVE?LIVEMSG:SAVED} You can add its resources now.`)};
+   done(`${LIVE?'Published':'Added'} section ${n}: “${title}”. ${LIVE?LIVEMSG:SAVED} You can add its resources now.`)};
  if(!LIVE){
  $('dl').onclick=()=>{const out='/* Resource Library data. Replace js/resources-data.js on GitHub with this file. */\nwindow.RESOURCES='+JSON.stringify({version:Date.now(),sections:D.sections},null,1)+';\n';
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/javascript'}));a.download='resources-data.js';document.body.appendChild(a);a.click();a.remove();

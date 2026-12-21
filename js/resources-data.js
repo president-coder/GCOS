@@ -1,6 +1,6 @@
 /* Resource Library data. Admins can download an updated copy from the Resource Library page and replace this file. */
 window.RESOURCES={
- "version": 1794792005633,
+ "version": 1797875525779,
  "sections": [
   {
    "slug": "community-sessions",
@@ -34,49 +34,49 @@ window.RESOURCES={
      "id": "greening-education-1",
      "title": "GEP resources",
      "desc": "Resources on the pillars of greening curricular guidance, schools quality and accreditation standards, teacher education, communities.",
-     "url": ""
+     "url": "https://www.unesco.org/en/sustainable-development/education/greening-future"
     },
     {
      "id": "greening-education-2",
      "title": "GEP Higher Education Working Group slides",
      "desc": "Slides giving an overview of the GEP Higher Education Working Group.",
-     "url": ""
+     "url": "https://docs.google.com/presentation/d/1pX0lSPdhn8tdxQOTy2JDkElt1xq75PtOx0rpAtlUq68/edit?usp=sharing"
     },
     {
      "id": "greening-education-3",
      "title": "GEP Green Tracker site",
      "desc": "See progress on each of the GEP pillars.",
-     "url": ""
+     "url": "https://greeningeducation.org/"
     },
     {
      "id": "greening-education-4",
      "title": "Education for Sustainable Development – overall project website",
      "desc": "",
-     "url": ""
+     "url": "https://www.unesco.org/en/sustainable-development/education/transforming-futures"
     },
     {
      "id": "greening-education-5",
      "title": "Guidance: Driving sustainability in education through a whole-institution approach",
      "desc": "One of three guidance documents.",
-     "url": ""
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000399350"
     },
     {
      "id": "greening-education-6",
      "title": "Guidance: Enhancing pedagogies and competencies for sustainability",
      "desc": "One of three guidance documents.",
-     "url": ""
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000399354"
     },
     {
      "id": "greening-education-7",
      "title": "Guidance: Assessing learning in education for sustainable development",
      "desc": "One of three guidance documents.",
-     "url": ""
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000399352"
     },
     {
      "id": "greening-education-8",
      "title": "Transforming higher education: global collaboration on visioning and action (2026)",
      "desc": "",
-     "url": ""
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000397582.locale=en"
     }
    ]
   },
@@ -93,13 +93,13 @@ window.RESOURCES={
      "id": "hesi-toolkits-1",
      "title": "Toolkit: Education, Workforce Development and Key Actions for a Green and Sustainable Economy",
      "desc": "The new toolkit from the Education for Green Jobs action group.",
-     "url": ""
+     "url": "https://drive.google.com/drive/folders/1PKZxCZIDSsNrhjQpsOS2fGYZkATHGTk2"
     },
     {
      "id": "hesi-toolkits-2",
      "title": "Writing for Practitioners",
      "desc": "Free author guide. You can use or adapt it (CC-BY).",
-     "url": ""
+     "url": "https://www.sdgcompactfellows.org/communicating-implications-2-professionals-and-practitioners"
     },
     {
      "id": "hesi-toolkits-3",
@@ -140,7 +140,7 @@ window.RESOURCES={
      "id": "global-guidance-2",
      "title": "Asia Pacific report",
      "desc": "For the Asia Pacific region, with a focus on just and inclusive transitions to a green and blue economy.",
-     "url": ""
+     "url": "https://www.greenpolicyplatform.org/research/delivering-just-transition-advancing-decent-work-gender-equality-and-social-protection"
     },
     {
      "id": "global-guidance-3",
@@ -173,7 +173,7 @@ window.RESOURCES={
      "id": "learning-in-communities-3",
      "title": "Tenure and promotion requirements",
      "desc": "Requirements that value community engaged scholarship and learning across disciplines.",
-     "url": ""
+     "url": "https://www.asanet.org/public-engagement/sociology-action-network/community-engaged-scholarship-resources/"
     }
    ]
   },
@@ -188,19 +188,19 @@ window.RESOURCES={
      "id": "clean-energy-workforce-1",
      "title": "Solutions Summits",
      "desc": "Workforce development for an inclusive, clean energy future and a stronger green economy.",
-     "url": ""
+     "url": "https://www.cleanenergyministerial.org/ipec-convenings/"
     },
     {
      "id": "clean-energy-workforce-2",
      "title": "Key compiled resources",
      "desc": "An important set of key compiled resources on both workforce development and building the green and sustainable economy.",
-     "url": ""
+     "url": "https://docs.google.com/document/d/1l3uK96zthdp3m3phpkRTMvXxEdm1AZ281nc9uYCls-A/edit"
     },
     {
      "id": "clean-energy-workforce-3",
      "title": "Greening workforce development coalition toolkit",
      "desc": "Toolkit to create a greening workforce development coalition for effective change, including policies and program examples. Note: this toolkit is being expanded for the GEP Higher Education Working Group.",
-     "url": ""
+     "url": "https://drive.google.com/file/d/1KI1hmOI8gwLzAB5R5LciJsSIQ1SXxREt/view?usp=drivesdk"
     }
    ]
   },
@@ -217,13 +217,13 @@ window.RESOURCES={
      "id": "accreditation-1",
      "title": "Compiled Resources from a recent convening",
      "desc": "Accreditation, Quality and Standards Compiled Resources.",
-     "url": ""
+     "url": "https://docs.google.com/document/d/1AP1sihOEyU6Xfp0MGKtQWi0O993oIEAqpd-YgqlT2N8/edit?usp=sharing"
     },
     {
      "id": "accreditation-2",
      "title": "Best Practices for Integrating Sustainable Development Components into Secondary Education",
      "desc": "",
-     "url": ""
+     "url": "https://drive.google.com/file/d/1fZxsHMnd0cFGm9Rsq619qS_wtRQguldN/view?usp=sharing"
     }
    ]
   },
@@ -238,13 +238,13 @@ window.RESOURCES={
      "id": "sisl-learning-materials-1",
      "title": "SISL",
      "desc": "Includes key components of quality ESD assignments with pedagogical approaches and empowering students as change agents.",
-     "url": ""
+     "url": "https://serc.carleton.edu/sisl/pedagogies.html"
     },
     {
      "id": "sisl-learning-materials-2",
      "title": "Learning for Sustainability resources",
      "desc": "The European Commission’s growing collection.",
-     "url": ""
+     "url": "https://school-education.ec.europa.eu/en/discover/news/learning-sustainability-europes-schools-new-resources-european-commission"
     },
     {
      "id": "sisl-learning-materials-3",
@@ -256,13 +256,13 @@ window.RESOURCES={
      "id": "sisl-learning-materials-4",
      "title": "Take Action for the Sustainable Development Goals",
      "desc": "",
-     "url": ""
+     "url": "https://www.un.org/sustainabledevelopment/sustainable-development-goals/"
     },
     {
      "id": "sisl-learning-materials-5",
      "title": "SDG Learn",
      "desc": "An initiative of the Institute for Training and Research.",
-     "url": ""
+     "url": "https://www.unsdglearn.org/"
     },
     {
      "id": "sisl-learning-materials-6",
@@ -274,7 +274,7 @@ window.RESOURCES={
      "id": "sisl-learning-materials-7",
      "title": "Free Changemaker Skills Certificate",
      "desc": "Free certificate and free modules for educators.",
-     "url": ""
+     "url": "https://www.changethechamber.org/changemaker-training"
     },
     {
      "id": "sisl-learning-materials-8",
@@ -286,13 +286,13 @@ window.RESOURCES={
      "id": "sisl-learning-materials-9",
      "title": "Learn about sustainable development from an early age",
      "desc": "Compiled materials for adults and youth alike: a fun and engaging way to learn about the Sustainable Development Goals and what you can do to take action to make them a reality.",
-     "url": ""
+     "url": "https://www.un.org/sustainabledevelopment/student-resources/"
     },
     {
      "id": "sisl-learning-materials-10",
      "title": "Compiled teaching/learning materials",
      "desc": "A website with a wide variety of resources dedicated to educators and students. Scroll down the page to see topics including the Sustainable Development Goals (SDGs), human rights, peacemaking, library resources, and more. The focus is to give educators readily accessible tools and materials to help teach students.",
-     "url": ""
+     "url": "https://www.un.org/en/teach"
     }
    ]
   },
@@ -327,7 +327,7 @@ window.RESOURCES={
      "id": "research-impact-4",
      "title": "Best Practices for Integrating Sustainable Development Components into Secondary Education",
      "desc": "A guidebook with practical approaches for embedding sustainable development concepts into secondary education through practical curriculum, thought-provoking activities, and innovative teaching methods. Drawing on educators’ experience and real examples, it helps teachers equip students with the knowledge, critical thinking skills, and competencies needed to be leaders for sustainable development.",
-     "url": ""
+     "url": "https://drive.google.com/file/d/1fZxsHMnd0cFGm9Rsq619qS_wtRQguldN/view?usp=sharing"
     }
    ]
   },
@@ -342,13 +342,13 @@ window.RESOURCES={
      "id": "leadership-buy-in-1",
      "title": "SDG 4 Scorecard progress report on national benchmarks 2026",
      "desc": "Digital Library. The SDG 4 Scorecard provides a country-led framework that enables each nation to set ambitious yet realistic education targets tailored to its own context and track progress toward achieving them. The 2026 Progress Report on National Benchmarks focuses on completion rates, benchmarking progress against nationally defined targets to highlight where progress is on track, where challenges remain, and where further data are needed. The Scorecard supports accountability, informed decision-making, and more effective implementation of the SDGs, turning evidence into action towards more equitable and sustainable education systems.",
-     "url": ""
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000397943"
     },
     {
      "id": "leadership-buy-in-2",
      "title": "Sustainable Development Primer for Higher Education Presidents, Chancellors, Trustees and Senior Leaders",
      "desc": "For top down support and some ideas for facilities and sustainability directors. Revised in 2019, with most links still very useful.",
-     "url": ""
+     "url": "https://hub.aashe.org/media/Presidents_and_Boards_Primer-updated-August-2019.pdf"
     }
    ]
   },
@@ -369,13 +369,13 @@ window.RESOURCES={
      "id": "key-competencies-2",
      "title": "Green Skills Map",
      "desc": "Open access resource listing green skills.",
-     "url": ""
+     "url": "https://www.greenskills.org/"
     },
     {
      "id": "key-competencies-3",
      "title": "European Commission green skills classification system",
      "desc": "A taxonomy of green skills.",
-     "url": ""
+     "url": "https://ec.europa.eu/newsroom/empl/items/741088/en"
     }
    ]
   },
@@ -396,7 +396,7 @@ window.RESOURCES={
      "id": "aashe-2",
      "title": "STARS (Sustainability Tracking, Assessment & Rating System)",
      "desc": "A self-assessment tool. The STARS credit system provides insights into components of institutional efforts.",
-     "url": ""
+     "url": "https://stars.aashe.org/"
     },
     {
      "id": "aashe-3",
@@ -417,7 +417,7 @@ window.RESOURCES={
      "id": "youth-climate-education-1",
      "title": "Youth for Climate Education listserv",
      "desc": "A listserv with a focus on Africa.",
-     "url": ""
+     "url": "https://groups.google.com/g/youth-for-climate-education"
     }
    ]
   },
@@ -464,7 +464,7 @@ window.RESOURCES={
      "id": "dans-1",
      "title": "Disciplinary Associations Network for Sustainability (DANS)",
      "desc": "Over 45 academic societies working on integrating sustainability into curricula and standards. Click on resources. We will also help you start your country’s network of academic societies. All academic areas can contribute to a green economy and a more sustainable future.",
-     "url": ""
+     "url": "https://www.aashe.org/partners/dans/"
     }
    ]
   },
@@ -494,7 +494,7 @@ window.RESOURCES={
      "id": "green-genome-1",
      "title": "College Green Genome Framework self-assessment tool",
      "desc": "Institutional level self-assessment. Dimensions: Governance, Program Design and Delivery, Strategic Partnerships, Community Engagement.",
-     "url": ""
+     "url": "https://theseedcenter.org/wp-content/uploads/2018/03/ACC-151-Green-Genome-Reportsm1-17.pdf"
     }
    ]
   },
@@ -521,13 +521,13 @@ window.RESOURCES={
      "id": "ilo-green-skills-3",
      "title": "LinkedIn Global Green Skills Report 2024 (p. 4)",
      "desc": "Demand is growing faster than supply.",
-     "url": ""
+     "url": "https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/Global-Green-Skills-Report-2024.pdf"
     },
     {
      "id": "ilo-green-skills-4",
      "title": "Understanding the Green Transition – LinkedIn Report 2024",
      "desc": "",
-     "url": ""
+     "url": "https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/understanding-the-green-transition.pdf"
     }
    ]
   },
@@ -551,6 +551,53 @@ window.RESOURCES={
      "title": "Library",
      "desc": "Visit the Local 2030 library.",
      "url": "https://www.local2030.org/"
+    }
+   ]
+  },
+  {
+   "slug": "facilities",
+   "title": "Resources for Facilities",
+   "icon": "tool",
+   "category": "Tools & assessment",
+   "intro": [
+    "A few resources for facilities; not comprehensive."
+   ],
+   "items": [
+    {
+     "id": "facilities-1",
+     "title": "Race to Net Zero: guide",
+     "desc": "",
+     "url": "https://irp.cdn-website.com/be6d1d56/files/uploaded/Net-Zero-on-Campus_interactive.pdf"
+    },
+    {
+     "id": "facilities-2",
+     "title": "Race to Net Zero: toolkit",
+     "desc": "",
+     "url": "https://www.unsdsn.org/net-zero-on-campus"
+    },
+    {
+     "id": "facilities-3",
+     "title": "Association of Energy Engineers",
+     "desc": "International certifications, education, programs for disadvantaged youth in South Africa, etc.",
+     "url": "https://www.aeecenter.org/"
+    },
+    {
+     "id": "facilities-4",
+     "title": "US Based Guidelines for Energy Management",
+     "desc": "",
+     "url": "https://www.energystar.gov/buildings/tools-and-resources/energy-star-guidelines-energy-management"
+    },
+    {
+     "id": "facilities-5",
+     "title": "Building Control Strategies and Energy Management",
+     "desc": "Free modules.",
+     "url": "https://cleanenergytraining.org/products/suny-energy-futures-common-advanced-control-strategies"
+    },
+    {
+     "id": "facilities-6",
+     "title": "Tactics of Successful Energy Managers",
+     "desc": "From APPA, Leadership in Educational Facilities.",
+     "url": "https://www.appa.org/10-tactics-of-successful-energy-managers/"
     }
    ]
   }

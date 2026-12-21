@@ -34,6 +34,10 @@ After editing the script later, use Deploy > Manage deployments > Edit > New ver
 ## Admin: add, edit or remove resources
 Log in as an admin and open the Resource Library page. Fill in the form under **Admin tools** and click **Publish**. The change goes to the live site by itself in about 2 minutes. **Add New Section** creates a new numbered section with its own page. Every change is a commit on GitHub, so it can be undone there. A login can publish for 6 hours; after that, log in again.
 
+### The Google Doc
+The same change is also made in the Google Doc of resources. New resources and sections are added to it, and those can be edited or removed from the form. For older, hand-written text the form updates a title or link only where it finds an exact match; otherwise it asks you to edit the document by hand. Changes made directly in the document do not appear on the website.
+The account that runs the script needs edit access to the document. To set up: run `checkDocument` in Apps Script and approve. To try it safely, set the Script Property `DOC_ID` to the ID of a copy, run `testOnCopy`, then delete the property.
+
 ### Automatic publishing (one-time setup)
 The form sends changes to the Google Sheet script, which saves them to `js/resources-data.js` on GitHub.
 1. On GitHub, signed in as the repository owner: Settings > Developer settings > Fine-grained tokens > Generate. Repository access: only this repository. Permissions: **Contents: Read and write**. Note the expiry date; publishing stops when the token expires.
