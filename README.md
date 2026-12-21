@@ -32,7 +32,7 @@ In Settings → Pages, keep **Enforce HTTPS** ticked. In Settings → Actions �
 After editing the script later, use Deploy > Manage deployments > Edit > New version.
 
 ## Admin: add, edit or remove resources
-Log in as an admin and open the Resource Library page. Fill in the form under **Admin tools** and click **Publish**. The change goes to the live site by itself in about 2 minutes. Every change is a commit on GitHub, so it can be undone there. A login can publish for 6 hours; after that, log in again.
+Log in as an admin and open the Resource Library page. Fill in the form under **Admin tools** and click **Publish**. The change goes to the live site by itself in about 2 minutes. **Add New Section** creates a new numbered section with its own page. Every change is a commit on GitHub, so it can be undone there. A login can publish for 6 hours; after that, log in again.
 
 ### Automatic publishing (one-time setup)
 The form sends changes to the Google Sheet script, which saves them to `js/resources-data.js` on GitHub.

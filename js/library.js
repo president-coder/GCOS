@@ -50,15 +50,21 @@ const LIVEMSG='Visitors will see it in about 2 minutes.';
 const ERR={auth:'Your admin login has expired. Nothing was published. ',network:'Could not reach the server, so this may not have been published. Check your connection and try again.',
   busy:'The server is busy. Nothing was published. Please try again in a moment.',gone:'This resource or section no longer exists; someone may have removed it. Reload the page to see the current list.',
   invalid:'Please check the title and the link. The link must start with https:// or be a page on this site.',
+  dup:'A section with this title already exists.',bad:'The Google Sheet script needs updating before it can do this. Nothing was published. See “Automatic publishing” in the README.',
   github:'The server could not save to GitHub. The GitHub token may have expired; see “Automatic publishing” in the README.'};
 const fail=r=>msg(ERR[r.err]||'Something went wrong on the server. Please try again.',true,r.err==='auth'?'<a href="login.html">Log in again</a>':'');
 const newId=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const link=v=>{v=v.trim();return /^www\./i.test(v)?'https://'+v:v};
 const badLink=u=>u&&!safe(u);
+/* page address of a new section, from its title: "Water & Oceans" -> water-oceans */
+const slugOf=t=>{let s=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'').slice(0,50).replace(/-+$/,'');
+  if(s.length<2||/^[0-9]/.test(s))s='section-'+(s||Date.now().toString(36));
+  const b=s;for(let n=2;D.sections.some(x=>x.slug===s);n++)s=b+'-'+n;return s};
+const ICONS=[['leaf','Leaf'],['book','Book'],['graduation','Graduation cap'],['users','People'],['chat','Conversation'],['globe','Globe'],['map','Map pin'],['building','Building'],['briefcase','Briefcase'],['tool','Tool'],['chart','Chart'],['check','Check mark'],['shield','Shield'],['award','Award'],['star','Star'],['bolt','Energy'],['sun','Sun'],['grid','Grid'],['link','Link'],['mail','Mail']];
 function admin(){
  const box=$('admin');if(!box||!Auth.isAdmin())return;
  box.innerHTML=`<section class="admin" id="adminsec"><div class="wrap"><h2>Admin tools</h2>
- <div class="chips" style="justify-content:flex-start;margin:0 0 14px"><button class="chip on" type="button" data-tab="add">Add Resource</button><button class="chip" type="button" data-tab="edit">Edit or Remove Resource</button></div>
+ <div class="chips" style="justify-content:flex-start;margin:0 0 14px"><button class="chip on" type="button" data-tab="add">Add Resource</button><button class="chip" type="button" data-tab="edit">Edit or Remove Resource</button><button class="chip" type="button" data-tab="sec">Add New Section</button></div>
  <form id="fadd" class="panel afrm"><h3>Add Resource</h3>
   <label>Section<select id="a_sec"></select></label>
   <label>Title<input id="a_t" required maxlength="300"></label>
@@ -72,6 +78,13 @@ function admin(){
   <label>Description<textarea id="e_d" rows="3" maxlength="3000"></textarea></label>
   <label>Link (web address, optional)<input id="e_u" inputmode="url" placeholder="https://" maxlength="2000"></label>
   <div class="adminbar"><button class="btn solid" type="submit">${LIVE?'Publish changes':'Save changes'}</button><button class="btn ghost" id="e_del" type="button">Remove resource</button></div></form>
+ <form id="fsec" class="panel afrm" hidden><h3>Add New Section</h3>
+  <p class="note">This will be section <b id="s_n"></b> of the library, with its own page. Add resources to it afterwards.</p>
+  <label>Section title<input id="s_t" required maxlength="200"></label>
+  <label>Introduction (shown on the card and at the top of the section page)<textarea id="s_d" rows="4" required maxlength="3000"></textarea></label>
+  <label>Category<select id="s_c"></select></label>
+  <label>Icon<select id="s_i">${ICONS.map(i=>`<option value="${i[0]}">${i[1]}</option>`).join('')}</select></label>
+  <button class="btn solid" type="submit">${LIVE?'Publish section':'Add section'}</button></form>
  <div id="amsg" class="msg ok" role="status" style="display:none"></div>
  ${LIVE?'<p class="note">Changes are published to the live site automatically. Every change is kept in the GitHub history, so it can be undone.</p>'
  :`<div class="adminbar"><button class="btn solid" id="dl" type="button">Download updated resource file</button><button class="btn ghost" id="dc" type="button">Discard changes in this browser</button></div>
@@ -84,15 +97,18 @@ function admin(){
  const fillItems=id=>{const s=sec($('e_sec').value);$('e_it').innerHTML=s.items.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
    if(id&&s.items.some(x=>x.id===id))$('e_it').value=id;fillEdit()};
  /* redraw the section lists after D changed, keeping what is selected */
- const fillSecs=id=>{const a=$('a_sec').value,e=$('e_sec').value;$('a_sec').innerHTML=$('e_sec').innerHTML=secOpts();
+ const fillSecs=id=>{$('s_n').textContent=D.sections.length+1;const c=$('s_c').value,cs=[...new Set(D.sections.map(s=>s.category))].sort();
+   $('s_c').innerHTML=cs.map(x=>`<option>${esc(x)}</option>`).join('');if(cs.includes(c))$('s_c').value=c;
+   const a=$('a_sec').value,e=$('e_sec').value;$('a_sec').innerHTML=$('e_sec').innerHTML=secOpts();
    if(sec(a))$('a_sec').value=a;if(sec(e))$('e_sec').value=e;fillItems(id)};
- const tab=t=>{$('fadd').hidden=t!=='add';$('fedit').hidden=t!=='edit';box.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
+ const tab=t=>{$('fadd').hidden=t!=='add';$('fedit').hidden=t!=='edit';$('fsec').hidden=t!=='sec';box.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t))};
  const busy=on=>box.querySelectorAll('form input,form textarea,form select,form button,[data-tab]').forEach(x=>x.disabled=on);
+ async function send(action,data){busy(true);msg('Publishing…');const r=await Auth.library(action,data);busy(false);
+   if(!r.ok){fail(r);return false}
+   D.version=r.version;D.sections=r.sections;return true}
  /* op: add | edit | delete. Resolves to true when saved. */
  async function change(op,slug,it){
-   if(LIVE){busy(true);msg('Publishing…');const r=await Auth.library('library_save',{op,slug,item:it});busy(false);
-     if(!r.ok){fail(r);return false}
-     D.version=r.version;D.sections=r.sections}
+   if(LIVE){if(!await send('library_save',{op,slug,item:it}))return false}
    else{const s=sec(slug),i=s.items.findIndex(x=>x.id===it.id);
      if(op==='add')s.items.push(it);else if(op==='delete')s.items.splice(i,1);else Object.assign(s.items[i],it);save()}
    renderLib();return true}
@@ -111,6 +127,16 @@ function admin(){
  $('e_del').onclick=async()=>{const o=item();if(!o||!confirm(`Remove “${o.title}” from the Resource Library?`))return;
    if(!await change('delete',$('e_sec').value,{id:o.id}))return;
    fillSecs();msg(`Removed “${o.title}”. ${LIVE?LIVEMSG:SAVED}`)};
+ let secSlug='',secTitle=''; /* same address when the admin tries again after a lost connection */
+ $('fsec').onsubmit=async e=>{e.preventDefault();const title=$('s_t').value.trim(),intro=$('s_d').value.trim();
+   if(!title||!intro){msg('Please enter a title and an introduction.',true);return}
+   if(D.sections.some(s=>s.title.toLowerCase()===title.toLowerCase())){msg(ERR.dup,true);return}
+   if(title!==secTitle){secTitle=title;secSlug=slugOf(title)}
+   const s={slug:secSlug,title,icon:$('s_i').value,category:$('s_c').value,intro};
+   if(LIVE){if(!await send('library_section',{section:s}))return}else{D.sections.push(Object.assign(s,{intro:[intro],items:[]}));save()}
+   const n=D.sections.findIndex(x=>x.slug===s.slug)+1;renderLib();$('fsec').reset();fillSecs();secTitle='';
+   tab('add');$('a_sec').value=s.slug;
+   msg(`${LIVE?'Published':'Added'} section ${n}: “${title}”. ${LIVE?LIVEMSG:SAVED} You can add its resources now.`)};
  if(!LIVE){
  $('dl').onclick=()=>{const out='/* Resource Library data. Replace js/resources-data.js on GitHub with this file. */\nwindow.RESOURCES='+JSON.stringify({version:Date.now(),sections:D.sections},null,1)+';\n';
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/javascript'}));a.download='resources-data.js';document.body.appendChild(a);a.click();a.remove();
