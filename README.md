@@ -31,8 +31,18 @@ In Settings → Pages, keep **Enforce HTTPS** ticked. In Settings → Actions �
 5. Register on the site. A row appears in the Members sheet. The people listed in `ADMIN_EMAILS` see the Admin tools on the Resource Library page after they log in.
 After editing the script later, use Deploy > Manage deployments > Edit > New version.
 
-## Admin: add or edit resources
-Log in as an admin. The Resource Library page shows **Add Resource** and **Edit Resource**. Changes are saved in your browser until you click **Download updated resource file** and upload the downloaded `resources-data.js` to the `js` folder on GitHub.
+## Admin: add, edit or remove resources
+Log in as an admin and open the Resource Library page. Fill in the form under **Admin tools** and click **Publish**. The change goes to the live site by itself in about 2 minutes. Every change is a commit on GitHub, so it can be undone there. A login can publish for 6 hours; after that, log in again.
+
+### Automatic publishing (one-time setup)
+The form sends changes to the Google Sheet script, which saves them to `js/resources-data.js` on GitHub.
+1. On GitHub, signed in as the repository owner: Settings > Developer settings > Fine-grained tokens > Generate. Repository access: only this repository. Permissions: **Contents: Read and write**. Note the expiry date; publishing stops when the token expires.
+2. In Apps Script: Project Settings > Script Properties > add `GITHUB_TOKEN` with the token as its value. Never put the token in a file on GitHub.
+3. Paste in the current `members-script.gs`, save, choose `checkPublishing` in the function list and click Run; approve the permissions. The log should say OK.
+4. Deploy > Manage deployments > Edit > New version > Deploy.
+5. For security, admins set their password with **Forgot password** (a code is emailed to them), not by registering.
+
+If the site is not connected to the script, or the login has no publishing permission, the form falls back to **Download updated resource file**: upload that file to the `js` folder on GitHub.
 
 ## Demo mode
 While `SCRIPT_URL` is empty, accounts are stored only in each visitor's own browser, and the WhatsApp link stays hidden.

@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: build-pages
   cancel-in-progress: false
@@ -20,6 +21,8 @@ jobs:
           node-version: 20
       - run: node tools/build.js
       - name: Commit updated pages
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
@@ -27,6 +30,8 @@ jobs:
             git add -A
             git commit -m "Rebuild pages from resources-data.js"
             git push
+            # A push made by an Action may not start a Pages deployment, so ask for one
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           else
             echo "Pages already up to date."
           fi

@@ -127,7 +127,8 @@ footer{background:var(--lg2);color:var(--text);padding:36px 0;font-size:.92rem;b
 .admin .msg.ok{background:var(--lg3);border:2px solid var(--lg5);color:var(--ink)}
 [hidden]{display:none!important}
 .msg.ok{display:block;background:var(--lg3);border:2px solid var(--lg5);color:var(--ink)}
-.formbox button:disabled{opacity:.6;cursor:wait}
+.formbox button:disabled,.admin button:disabled{opacity:.6;cursor:wait}
+.admin .msg a{font-weight:700;text-decoration:underline}
 
 #acct{display:contents}
 .nextsession p{margin:0}

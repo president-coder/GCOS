@@ -7,11 +7,14 @@ const Auth=(()=>{
   async function api(body){try{const r=await fetch(CFG.SCRIPT_URL,{method:'POST',body:JSON.stringify(body)});return await r.json()}catch(e){return{ok:false,err:'network'}}}
   async function hash(pw,salt){const b=new TextEncoder().encode(salt+pw);const d=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   const salt=()=>crypto.getRandomValues(new Uint32Array(2)).join('-');
-  const sess=r=>setS({email:r.email,name:r.name,admin:!!r.admin,wa:r.wa||''});
+  const sess=r=>setS({email:r.email,name:r.name,admin:!!r.admin,wa:r.wa||'',token:r.token||''});
   return{
     server:SRV,
     current(){try{return JSON.parse(localStorage.getItem(S))}catch(e){return null}},
     isAdmin(){const s=this.current();if(!s)return false;return SRV()?s.admin===true:(CFG.ADMIN_EMAILS||[]).some(e=>e.toLowerCase()===s.email)},
+    /* Admin publishing (js/library.js). The token is given at login and lasts about 6 hours. */
+    canPublish(){const s=this.current();return !!(SRV()&&s&&s.admin&&s.token)},
+    library(action,data){return api(Object.assign({action,token:(this.current()||{}).token},data||{}))},
     whatsapp(){const s=this.current();if(!s)return '';return (SRV()?s.wa:CFG.WHATSAPP_URL)||''},
     errKey(r,def){const e=r&&r.err;return e==='locked'?'err_locked':(e==='network'||e==='server'||e==='busy')?'err_server':e==='exists'?'err_exists':e==='short'?'err_short':e==='code'?'err_code':def},
     async register(p){
